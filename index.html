@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aniket Kumar - Mechanical Engineer & Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:wght@300;600&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --red:#d90012; --black:#080808; --offwhite:#eeebe4; --grey:#161616; --mid:#888; --border:#202020; --matrix:#84ff93; }
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--offwhite); font-family: "DM Sans", sans-serif; overflow-x: hidden; cursor: none; }
+body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:1000; opacity:.2; background-image:linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); background-size:36px 36px; mask-image:linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,.25)); }
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); }
+#cur, #cur-ring { position:fixed; top:0; left:0; pointer-events:none; transform:translate(-50%,-50%); }
+#cur { width:10px; height:10px; background:var(--red); border-radius:50%; z-index:9999; }
+#cur-ring { width:36px; height:36px; border:1px solid rgba(217,0,18,.45); border-radius:50%; z-index:9998; transition:width .3s,height .3s,opacity .3s; }
+#cur-ring.big { width:65px; height:65px; opacity:.35; }
+nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:26px 52px; }
+nav::after { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(8,8,8,.96) 0%, transparent 100%); pointer-events:none; z-index:-1; }
+.nav-dot { width:16px; height:16px; background:var(--red); border-radius:50%; box-shadow:0 0 22px rgba(217,0,18,.7); animation:dotPulse 2.5s ease-in-out infinite; }
+@keyframes dotPulse { 0%,100% { box-shadow:0 0 22px rgba(217,0,18,.7); } 50% { box-shadow:0 0 45px rgba(217,0,18,1); } }
+.nav-links { display:flex; gap:44px; list-style:none; }
+.nav-links a { color:var(--offwhite); text-decoration:none; font-family:"Space Mono", monospace; font-size:9px; letter-spacing:.22em; text-transform:uppercase; opacity:.55; transition:opacity .3s,color .3s; }
+.nav-links a:hover { opacity:1; color:var(--red); }
+#hero { position:relative; min-height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+.hero-tag { position:absolute; top:118px; left:52px; font-family:"Space Mono", monospace; font-size:9px; letter-spacing:.18em; text-transform:uppercase; line-height:2; opacity:.45; max-width:280px; animation:fadeUp .9s ease .4s both; }
+.hero-photo { position:absolute; right:0; top:0; width:55%; height:100%; display:flex; align-items:stretch; justify-content:flex-end; }
+.hero-photo::before { content:""; position:absolute; inset:0; z-index:2; background:linear-gradient(to right, var(--black) 0%, transparent 22%),linear-gradient(to top, var(--black) 0%, transparent 12%); }
+.hero-visual { width:100%; height:100%; position:relative; overflow:hidden; background:radial-gradient(circle at 35% 28%, rgba(217,0,18,.36), transparent 24%),radial-gradient(circle at 60% 50%, rgba(132,255,147,.16), transparent 20%),linear-gradient(140deg, #0d0d0d 0%, #151515 35%, #0b0b0b 100%); animation:photoIn 1.6s cubic-bezier(.77,0,.175,1) .1s both; }
+.hero-visual::before { content:""; position:absolute; inset:8% 8% 10% 24%; border:1px solid rgba(255,255,255,.08); background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0)),linear-gradient(90deg, rgba(132,255,147,.1) 1px, transparent 1px),linear-gradient(rgba(132,255,147,.08) 1px, transparent 1px); background-size:auto,26px 26px,26px 26px; box-shadow:inset 0 0 0 1px rgba(132,255,147,.08),0 20px 60px rgba(0,0,0,.55); }
+.hero-visual::after { content:"MECH SYSTEM / DESIGN NODE / AEROSPACE"; position:absolute; bottom:12%; right:8%; writing-mode:vertical-rl; font-family:"Space Mono", monospace; font-size:8px; letter-spacing:.25em; color:rgba(132,255,147,.55); }
+.scan-profile { position:absolute; inset:16% 15% 16% 34%; border-radius:28px 28px 0 0; background:linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.02)),linear-gradient(180deg, #292929 0%, #171717 45%, #0c0c0c 100%); clip-path:polygon(28% 8%, 48% 0%, 66% 8%, 75% 24%, 76% 46%, 86% 62%, 84% 93%, 18% 93%, 16% 63%, 24% 48%, 24% 26%); box-shadow:0 0 0 1px rgba(255,255,255,.05), inset 0 -40px 80px rgba(217,0,18,.12), inset 0 0 80px rgba(132,255,147,.06); }
+.scan-lines { position:absolute; inset:0; background:repeating-linear-gradient(to bottom, rgba(132,255,147,.14) 0 1px, transparent 1px 6px); mix-blend-mode:screen; opacity:.55; }
+.matrix-stack { position:absolute; left:8%; bottom:16%; display:grid; gap:10px; z-index:3; }
+.matrix-chip { display:inline-flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid rgba(132,255,147,.22); background:rgba(5,18,8,.5); color:var(--matrix); font-family:"Space Mono", monospace; font-size:8px; letter-spacing:.22em; text-transform:uppercase; width:max-content; }
+.matrix-chip::before { content:""; width:8px; height:8px; background:linear-gradient(90deg, var(--matrix) 50%, transparent 50%),linear-gradient(var(--matrix) 50%, transparent 50%); background-size:4px 4px; box-shadow:0 0 12px rgba(132,255,147,.45); }
+@keyframes photoIn { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+.hero-id { position:absolute; left:52px; bottom:210px; animation:fadeUp .9s ease .55s both; }
+.hero-sig { font-family:"Cormorant Garamond", serif; font-size:52px; font-style:italic; font-weight:300; opacity:.65; line-height:1; letter-spacing:3px; }
+.hero-name { font-family:"Space Mono", monospace; font-size:10px; letter-spacing:.28em; text-transform:uppercase; margin-top:10px; }
+.hero-role { font-family:"Space Mono", monospace; font-size:8px; letter-spacing:.22em; text-transform:uppercase; color:var(--mid); margin-top:4px; }
+.scroll-line { position:absolute; right:52px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; align-items:center; gap:10px; font-family:"Space Mono", monospace; font-size:8px; letter-spacing:.22em; text-transform:uppercase; opacity:.4; writing-mode:vertical-rl; animation:fadeUp .9s ease 1s both; }
+.scroll-line::after { content:""; display:block; width:1px; height:55px; background:var(--red); animation:lineGrow 1.5s ease 1.4s both; }
+@keyframes lineGrow { from { height:0; } to { height:55px; } }
+.hero-big { position:absolute; bottom:-18px; left:-6px; right:0; font-family:"Bebas Neue", sans-serif; font-size:clamp(90px, 15vw, 195px); line-height:.85; letter-spacing:-.02em; white-space:nowrap; user-select:none; animation:bigIn 1.1s cubic-bezier(.77,0,.175,1) .3s both; }
+@keyframes bigIn { from { transform:translateY(110%); opacity:0; } to { transform:translateY(0); opacity:1; } }
+.hero-big .rb { display:inline-block; width:clamp(55px,8vw,115px); height:clamp(55px,8vw,115px); background:linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px),linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px),var(--red); background-size:10px 10px,10px 10px,auto; border-radius:16%; vertical-align:middle; margin:0 -8px; position:relative; top:-8px; animation:rbGrow .7s cubic-bezier(.34,1.56,.64,1) 1.1s both; }
+@keyframes rbGrow { from { transform:scale(0); } to { transform:scale(1); } }
+.marquee { background:var(--red); overflow:hidden; white-space:nowrap; padding:11px 0; }
+.marquee-inner { display:inline-block; animation:mq 22s linear infinite; font-family:"Bebas Neue", sans-serif; font-size:14px; letter-spacing:.2em; color:var(--offwhite); }
+@keyframes mq { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+.sec-label { font-family:"Space Mono", monospace; font-size:8px; letter-spacing:.3em; text-transform:uppercase; color:var(--red); margin-bottom:18px; }
+.sec-title { font-family:"Bebas Neue", sans-serif; font-size:clamp(56px, 7vw, 92px); line-height:.88; margin-bottom:56px; }
+.reveal { opacity:0; transform:translateY(38px); transition:opacity .9s ease,transform .9s cubic-bezier(.23,1,.32,1); }
+.reveal.on { opacity:1; transform:none; }
+#about { background:var(--offwhite); color:var(--black); padding:110px 52px; display:grid; grid-template-columns:1fr 1fr; gap:90px; align-items:center; }
+.about-h { font-family:"Bebas Neue", sans-serif; font-size:clamp(62px, 8vw, 115px); line-height:.88; letter-spacing:-.02em; }
+.about-h .red { color:var(--red); }
+.about-stats { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:44px; }
+.stat .n { font-family:"Bebas Neue", sans-serif; font-size:60px; line-height:1; }
+.stat .n em { color:var(--red); font-style:normal; }
+.stat .l { font-family:"Space Mono", monospace; font-size:8px; letter-spacing:.2em; text-transform:uppercase; color:#666; margin-top:3px; }
+.about-body { font-family:"Cormorant Garamond", serif; font-size:19px; line-height:1.75; color:#2a2a2a; max-width:480px; }
+.btn { display:inline-flex; align-items:center; gap:12px; margin-top:36px; padding:13px 26px; border:1.5px solid var(--black); background:transparent; font-family:"Space Mono", monospace; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--black); text-decoration:none; transition:background .3s,color .3s; }
+.btn:hover { background:var(--black); color:var(--offwhite); }
+.btn .arr { transition:transform .3s; }
+.btn:hover .arr { transform:translateX(5px); }
+#skills { background:var(--black); padding:110px 52px; }
+.skills-grid, .certs-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:2px; }
+.sk { background:var(--grey); padding:38px 32px; position:relative; overflow:hidden; transition:background .4s; }
+.sk::after { content:""; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--red); transition:width .5s cubic-bezier(.23,1,.32,1); }
+.sk:hover { background:#1c1c1c; }
+.sk:hover::after { width:100%; }
+.sk-n { font-family:"Bebas Neue", sans-serif; font-size:52px; color:rgba(255,255,255,.05); line-height:1; margin-bottom:14px; }
+.sk-t { font-family:"Bebas Neue", sans-serif; font-size:20px; letter-spacing:.05em; margin-bottom:10px; }
+.sk-items { font-family:"Space Mono", monospace; font-size:8px; letter-spacing:.14em; text-transform:uppercase; color:var(--mid); line-height:2.1; }
+.pixel-icon, .wc-bg, .cert-icon { display:grid; place-items:center; background:linear-gradient(90deg, rgba(132,255,147,.18) 1px, transparent 1px),linear-gradient(rgba(132,255,147,.18) 1px, transparent 1px),linear-gradient(180deg, rgba(10,16,11,.9), rgba(19,26,19,.9)); background-size:8px 8px,8px 8px,auto; border:1px solid rgba(132,255,147,.22); color:var(--matrix); font-family:"Space Mono", monospace; text-transform:uppercase; letter-spacing:.24em; box-shadow:inset 0 0 0 1px rgba(132,255,147,.06),0 0 22px rgba(132,255,147,.08); }
+.pixel-icon::before, .wc-bg::before, .cert-icon::before { content: attr(data-label); }
+.pixel-icon { position:absolute; top:28px; right:28px; width:74px; height:74px; font-size:9px; opacity:.75; transition:opacity .3s,transform .3s,border-color .3s; }
+.pixel-icon::after, .cert-icon::after { content:""; position:absolute; width:10px; height:10px; top:8px; left:8px; background:linear-gradient(90deg, var(--red) 50%, transparent 50%),linear-gradient(var(--red) 50%, transparent 50%); background-size:5px 5px; }
+.sk:hover .pixel-icon { opacity:1; transform:scale(1.08) rotate(2deg); border-color:rgba(132,255,147,.45); }
+#works { background:var(--offwhite); color:var(--black); padding:110px 52px; }
+.works-hdr { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; }
+.works-sub { font-family:"Space Mono", monospace; font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:#888; }
+.works-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:3px; }
+.wc { position:relative; background:#0f0f0f; overflow:hidden; aspect-ratio:16/10; }
+.wc.feat { grid-column:span 2; aspect-ratio:16/7; }
+.wc-bg { position:absolute; inset:24px auto auto 24px; width:110px; height:110px; font-size:12px; opacity:.22; transition:transform .6s cubic-bezier(.23,1,.32,1),opacity .4s; }
+.wc:hover .wc-bg { transform:scale(1.08); opacity:.38; }
+.wc-overlay { position:absolute; inset:0; padding:30px; display:flex; flex-direction:column; justify-content:flex-end; background:linear-gradient(to top, rgba(0,0,0,.88) 0%, transparent 58%); transition:background .4s; }
+.wc:hover .wc-overlay { background:linear-gradient(to top, rgba(180,0,12,.45) 0%, transparent 58%); }
+.wc-yr { font-family:"Space Mono", monospace; font-size:8px; letter-spacing:.2em; text-transform:uppercase; color:var(--red); margin-bottom:5px; }
+.wc-nm { font-family:"Bebas Neue", sans-serif; font-size:26px; color:var(--offwhite); line-height:1; }
+.wc.feat .wc-nm { font-size:40px; }
+.wc-tech { font-family:"Space Mono", monospace; font-size:8px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.45); margin-top:5px; }
+#exp { background:var(--black); padding:110px 52px; }
+.exp-list { margin-top:56px; }
+.ei { display:grid; grid-template-columns:130px 1fr auto; gap:44px; align-items:start; padding:34px 0; border-bottom:1px solid var(--border); position:relative; transition:padding-left .4s; }
+.ei::before { content:""; position:absolute; left:0; top:0; bottom:0; width:0; background:var(--red); opacity:.06; transition:width .4s; }
+.ei:hover { padding-left:18px; }
+.ei:hover::before { width:100%; }
+.ei-yr { font-family:"Space Mono", monospace; font-size:9px; letter-spacing:.15em; color:var(--red); text-transform:uppercase; padding-top:3px; }
+.ei-role { font-family:"Bebas Neue", sans-serif; font-size:26px; line-height:1; margin-bottom:5px; }
+.ei-org { font-family:"Space Mono", monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--mid); }
+.ei-desc { font-size:12px; color:#555; margin-top:8px; line-height:1.6; max-width:520px; }
+.ei-arr { font-size:18px; color:var(--red); opacity:0; transition:opacity .3s,transform .3s; padding-top:3px; }
+.ei:hover .ei-arr { opacity:1; transform:translateX(5px); }
+#certs { background:var(--grey); padding:80px 52px; }
+.certs-title { font-family:"Bebas Neue", sans-serif; font-size:clamp(44px, 5vw, 70px); margin-bottom:40px; }
+.cert { background:var(--black); padding:28px 26px; border-left:2px solid var(--border); transition:border-color .3s; position:relative; }
+.cert:hover { border-color:var(--red); }
+.cert-icon { position:relative; width:72px; height:72px; margin-bottom:14px; font-size:9px; }
+.cert-title { font-family:"Bebas Neue", sans-serif; font-size:18px; letter-spacing:.05em; }
+.cert-body { font-family:"Space Mono", monospace; font-size:8px; letter-spacing:.13em; text-transform:uppercase; color:var(--mid); margin-top:6px; line-height:1.9; }
+#contact { background:var(--offwhite); color:var(--black); padding:110px 52px 70px; display:grid; grid-template-columns:1fr 1fr; gap:90px; }
+.ct-head { font-family:"Bebas Neue", sans-serif; font-size:clamp(62px, 9vw, 130px); line-height:.85; }
+.ct-head .red { color:var(--red); }
+.ct-sub { font-family:"Space Mono", monospace; font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:#777; margin-top:22px; max-width:300px; line-height:1.9; }
+.ct-links { display:flex; flex-direction:column; gap:3px; padding-top:16px; }
+.cl { display:flex; align-items:center; justify-content:space-between; padding:22px 28px; background:var(--black); color:var(--offwhite); text-decoration:none; font-family:"Bebas Neue", sans-serif; font-size:20px; letter-spacing:.08em; position:relative; overflow:hidden; transition:background .3s,padding-right .3s; }
+.cl::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--red); transform:scaleY(0); transition:transform .3s; }
+.cl:hover { background:#111; padding-right:38px; }
+.cl:hover::before { transform:scaleY(1); }
+.cl-inner { display:flex; flex-direction:column; }
+.cl-sub { font-family:"Space Mono", monospace; font-size:8px; letter-spacing:.13em; text-transform:uppercase; color:var(--mid); margin-top:3px; }
+.cl-arr { font-size:16px; opacity:.35; }
+footer { background:var(--black); padding:28px 52px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); }
+.f-l { font-family:"Space Mono", monospace; font-size:8px; letter-spacing:.15em; text-transform:uppercase; color:var(--mid); }
+.f-r { font-family:"Bebas Neue", sans-serif; font-size:14px; letter-spacing:.15em; color:var(--red); }
+@keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+@media (max-width:768px) {
+  nav { padding:18px 24px; }
+  .nav-links { display:none; }
+  .hero-tag { left:24px; top:88px; display:none; }
+  .scroll-line { display:none; }
+  .hero-photo { width:100%; }
+  .hero-visual::before { inset:14% 7% 14% 12%; }
+  .scan-profile { inset:19% 17% 19% 36%; }
+  .matrix-stack { left:24px; bottom:22%; }
+  .hero-id { left:24px; bottom:170px; }
+  .hero-big { font-size:22vw; }
+  #about, #contact { grid-template-columns:1fr; padding:60px 24px; gap:40px; }
+  #skills, #works, #exp, #certs { padding:60px 24px; }
+  .skills-grid, .certs-grid, .works-grid { grid-template-columns:1fr; }
+  .wc.feat { grid-column:span 1; aspect-ratio:16/10; }
+  .ei { grid-template-columns:80px 1fr; gap:20px; }
+  .ei-arr { display:none; }
+  footer { padding:20px 24px; flex-direction:column; gap:8px; text-align:center; }
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<nav>
+  <div class="nav-dot"></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#works">Works</a></li>
+    <li><a href="#exp">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<section id="hero">
+  <p class="hero-tag">Mechanical Engineer · B.Tech 2025<br>CAD · FEA · Aerospace · Robotics<br>GEC Nawada, Bihar</p>
+  <div class="hero-photo">
+    <div class="hero-visual">
+      <div class="scan-profile"><div class="scan-lines"></div></div>
+      <div class="matrix-stack">
+        <div class="matrix-chip">CAD / CAE</div>
+        <div class="matrix-chip">UAV SYSTEMS</div>
+        <div class="matrix-chip">RAPID PROTOTYPE</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-id">
+    <div class="hero-sig">Aniket</div>
+    <div class="hero-name">Aniket Kumar</div>
+    <div class="hero-role">Mech. Engineer · Designer · STEM Trainer</div>
+  </div>
+  <div class="scroll-line">Scroll More</div>
+  <div class="hero-big">ANIKE<span class="rb"></span>T</div>
+</section>
+<div class="marquee"><div class="marquee-inner">&nbsp;SOLIDWORKS &nbsp;·&nbsp; AUTOCAD &nbsp;·&nbsp; ANSYS / FEA &nbsp;·&nbsp; CATIA &nbsp;·&nbsp; CREO &nbsp;·&nbsp; ARDUINO &nbsp;·&nbsp; AEROSPACE &nbsp;·&nbsp; DRONE TECH &nbsp;·&nbsp; 3D PRINTING &nbsp;·&nbsp; CNC LASER &nbsp;·&nbsp; NTPC APPRENTICE &nbsp;·&nbsp; SAE INDIA WINNER &nbsp;·&nbsp; IIT CERTIFIED &nbsp;·&nbsp; SOLIDWORKS &nbsp;·&nbsp; AUTOCAD &nbsp;·&nbsp; ANSYS / FEA &nbsp;·&nbsp; CATIA &nbsp;·&nbsp; CREO &nbsp;·&nbsp; ARDUINO &nbsp;·&nbsp; AEROSPACE &nbsp;·&nbsp; DRONE TECH &nbsp;·&nbsp; 3D PRINTING &nbsp;·&nbsp; CNC LASER &nbsp;·&nbsp;</div></div>
+<section id="about">
+  <div class="reveal">
+    <div class="sec-label">// About Me</div>
+    <div class="about-h">ABOUT<br><span class="red">ME</span></div>
+    <div class="about-stats">
+      <div class="stat"><div class="n">7.8<em>+</em></div><div class="l">B.Tech CGPA</div></div>
+      <div class="stat"><div class="n">8.24</div><div class="l">Diploma CGPA</div></div>
+      <div class="stat"><div class="n">4<em>+</em></div><div class="l">CAD Tools</div></div>
+      <div class="stat"><div class="n">1<em>st</em></div><div class="l">SAE Design Derby</div></div>
+    </div>
+  </div>
+  <div class="reveal">
+    <p class="about-body">Mechanical Engineering Graduate (B.Tech 2025) from GEC Nawada with specialized expertise in <strong>Aerospace systems, Robotics, and Digital Manufacturing</strong>.<br><br>Currently a STEM Trainer at <strong>Aviotron Aerospace</strong> - training students in RC aircraft fabrication, UAV technology, Arduino robotics, and rapid prototyping via 3D Printing and CNC Laser Cutting.<br><br>Certified in SolidWorks, HVAC Design, and holds IIT certifications from Roorkee and Guwahati. Winner of the <strong>Design Derby, SAE India</strong> at BIT Sindri.</p>
+    <a href="https://www.linkedin.com/in/aniket-kumar-59355b193" target="_blank" class="btn" style="margin-right:12px">LinkedIn <span class="arr">?</span></a>
+    <a href="#contact" class="btn">Contact Me <span class="arr">?</span></a>
+  </div>
+</section>
+<section id="skills">
+  <div class="sec-title reveal">MY<br><span style="color:var(--red)">SKILLS</span></div>
+  <div class="skills-grid">
+    <div class="sk reveal"><div class="sk-n">01</div><div class="sk-t">CAD / CAE</div><div class="sk-items">SolidWorks (Certified) · AutoCAD · ANSYS · FEA · Stress Analysis</div><div class="pixel-icon" data-label="CAD"></div></div>
+    <div class="sk reveal"><div class="sk-n">02</div><div class="sk-t">Aerospace & Drones</div><div class="sk-items">RC Aircraft Design · UAV Assembly · Flight Testing · Aeromodelling</div><div class="pixel-icon" data-label="UAV"></div></div>
+    <div class="sk reveal"><div class="sk-n">03</div><div class="sk-t">Robotics & Embedded</div><div class="sk-items">Arduino · Microcontrollers · Sensor Integration · Automation</div><div class="pixel-icon" data-label="BOT"></div></div>
+    <div class="sk reveal"><div class="sk-n">04</div><div class="sk-t">Digital Manufacturing</div><div class="sk-items">3D Printing (FDM) · CNC Laser Cutting · Welding · Polymer Processing</div><div class="pixel-icon" data-label="FAB"></div></div>
+    <div class="sk reveal"><div class="sk-n">05</div><div class="sk-t">Software & Data</div><div class="sk-items">MS Excel (Advanced) · ADCA · Technical Reporting · Documentation</div><div class="pixel-icon" data-label="DAT"></div></div>
+    <div class="sk reveal"><div class="sk-n">06</div><div class="sk-t">Leadership & Training</div><div class="sk-items">STEM Training · Team Lead · Technical Communication · Mentorship</div><div class="pixel-icon" data-label="LDR"></div></div>
+  </div>
+</section>
+<section id="works">
+  <div class="works-hdr"><div class="sec-title reveal" style="color:var(--black)">MY<br>WORKS</div><div class="works-sub">Selected Projects</div></div>
+  <div class="works-grid">
+    <div class="wc feat reveal"><div class="wc-bg" data-label="MAT"></div><div class="wc-overlay"><div class="wc-yr">2024-25 - B.Tech Final Year</div><div class="wc-nm">Coir-Jute Hybrid Composite Strength Analysis</div><div class="wc-tech">ANSYS · FEA · Tensile & Compressive Stress · Sustainable Materials</div></div></div>
+    <div class="wc reveal"><div class="wc-bg" data-label="UAV"></div><div class="wc-overlay"><div class="wc-yr">2025 - Aviotron Aerospace</div><div class="wc-nm">RC Aircraft Fabrication & Calibration</div><div class="wc-tech">Aeromodelling · Flight Testing · UAV Assembly</div></div></div>
+    <div class="wc reveal"><div class="wc-bg" data-label="BOT"></div><div class="wc-overlay"><div class="wc-yr">2024 - Robotics</div><div class="wc-nm">Sensor-Integrated Arduino Robot</div><div class="wc-tech">Arduino UNO · Automation · Control Validation</div></div></div>
+    <div class="wc reveal"><div class="wc-bg" data-label="FAB"></div><div class="wc-overlay"><div class="wc-yr">2025 - Rapid Prototyping</div><div class="wc-nm">3D Printing & CNC Laser Models</div><div class="wc-tech">FDM Printing · CNC Laser Cutting · CAD Assembly</div></div></div>
+    <div class="wc reveal"><div class="wc-bg" data-label="PWR"></div><div class="wc-overlay"><div class="wc-yr">2024 - NTPC Apprenticeship</div><div class="wc-nm">Thermal Power Plant Study</div><div class="wc-tech">Rankine Cycle · Boiler Systems · Steam Turbines · Safety</div></div></div>
+    <div class="wc reveal"><div class="wc-bg" data-label="WIN"></div><div class="wc-overlay"><div class="wc-yr">2024 - SAE India</div><div class="wc-nm">Design Derby Winner - BIT Sindri</div><div class="wc-tech">Competitive Design · SolidWorks · Engineering Innovation</div></div></div>
+  </div>
+</section>
+<section id="exp">
+  <div class="sec-title reveal">EXPERIENCE<br><span style="color:var(--red)">& EDUCATION</span></div>
+  <div class="exp-list">
+    <div class="ei reveal"><div class="ei-yr">Jun 2025 - Now</div><div><div class="ei-role">STEM Trainer</div><div class="ei-org">Aviotron Aerospace</div><div class="ei-desc">RC aircraft fabrication, UAV technology, Arduino robotics sessions, 3D Printing & CNC operations, CAD-based mechanical assembly design.</div></div><div class="ei-arr">?</div></div>
+    <div class="ei reveal"><div class="ei-yr">2024</div><div><div class="ei-role">Apprenticeship Trainee</div><div class="ei-org">NTPC - National Thermal Power Corporation</div><div class="ei-desc">Thermal power operations, boiler systems, Rankine cycle, maintenance workflows, and high-pressure safety protocols.</div></div><div class="ei-arr">?</div></div>
+    <div class="ei reveal"><div class="ei-yr">2020</div><div><div class="ei-role">Intern</div><div class="ei-org">CIPET Hajipur</div><div class="ei-desc">Polymer product manufacturing, industrial testing, and quality inspection routines.</div></div><div class="ei-arr">?</div></div>
+    <div class="ei reveal"><div class="ei-yr">2021-2025</div><div><div class="ei-role">B.Tech - Mechanical Engineering</div><div class="ei-org">GEC Nawada · CGPA 7.8</div></div><div class="ei-arr">?</div></div>
+    <div class="ei reveal"><div class="ei-yr">2018-2021</div><div><div class="ei-role">Diploma - Mechanical Engineering</div><div class="ei-org">GP Madhubani · CGPA 8.24</div></div><div class="ei-arr">?</div></div>
+  </div>
+</section>
+<section id="certs">
+  <div class="certs-title reveal">CERTIFICATIONS<br><span style="color:var(--red)">&amp; ACHIEVEMENTS</span></div>
+  <div class="certs-grid">
+    <div class="cert reveal"><div class="cert-icon" data-label="WIN"></div><div class="cert-title">SAE India - Design Derby</div><div class="cert-body">Winner · BIT Sindri<br>Competitive Engineering Design</div></div>
+    <div class="cert reveal"><div class="cert-icon" data-label="IIT"></div><div class="cert-title">IIT Roorkee</div><div class="cert-body">Manufacturing Guidelines<br>Certified Course</div></div>
+    <div class="cert reveal"><div class="cert-icon" data-label="IIT"></div><div class="cert-title">IIT Guwahati</div><div class="cert-body">Welding Technology<br>Certified Course</div></div>
+    <div class="cert reveal"><div class="cert-icon" data-label="CAD"></div><div class="cert-title">SolidWorks Certified</div><div class="cert-body">Official SolidWorks<br>Certification</div></div>
+    <div class="cert reveal"><div class="cert-icon" data-label="HVAC"></div><div class="cert-title">HVAC Design & Drafting</div><div class="cert-body">Technical Certification<br>HVAC Systems</div></div>
+    <div class="cert reveal"><div class="cert-icon" data-label="XLS"></div><div class="cert-title">Advanced Excel</div><div class="cert-body">ADCA Diploma<br>Data & Reporting</div></div>
+  </div>
+</section>
+<section id="contact">
+  <div class="reveal"><div class="sec-label">// Let's Connect</div><div class="ct-head">LET'S<br>BUILD<br><span class="red">TOGETHER</span></div><p class="ct-sub">Open to full-time designer, engineer, and technical roles. Let's create something remarkable.</p></div>
+  <div class="reveal"><div class="ct-links"><a href="https://www.linkedin.com/in/aniket-kumar-59355b193" target="_blank" class="cl"><div class="cl-inner"><span>LinkedIn</span><span class="cl-sub">linkedin.com/in/aniket-kumar-59355b193</span></div><span class="cl-arr">?</span></a><a href="mailto:goswamianiket2016@gmail.com" class="cl"><div class="cl-inner"><span>Email Me</span><span class="cl-sub">goswamianiket2016@gmail.com</span></div><span class="cl-arr">?</span></a><a href="tel:+916206216541" class="cl"><div class="cl-inner"><span>Call Me</span><span class="cl-sub">+91 6206 216 541</span></div><span class="cl-arr">?</span></a></div></div>
+</section>
+<footer><div class="f-l">© 2025 Aniket Kumar · Begusarai, Bihar, India · goswamianiket2016@gmail.com</div><div class="f-r">AK</div></footer>
+<script>
+const cur = document.getElementById("cur");
+const ring = document.getElementById("cur-ring");
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; cur.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`; });
+(function animR() { rx += (mx - rx) * .1; ry += (my - ry) * .1; ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`; requestAnimationFrame(animR); })();
+document.querySelectorAll("a, .sk, .wc, .ei, .cert").forEach(el => { el.addEventListener("mouseenter", () => ring.classList.add("big")); el.addEventListener("mouseleave", () => ring.classList.remove("big")); });
+const obs = new IntersectionObserver(entries => { entries.forEach((entry, i) => { if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add("on"), i * 70); obs.unobserve(entry.target); } }); }, { threshold: 0.1 });
+document.querySelectorAll(".reveal").forEach(item => obs.observe(item));
+window.addEventListener("scroll", () => { const sy = window.scrollY; const big = document.querySelector(".hero-big"); if (big) big.style.transform = `translateY(${sy * .28}px)`; const visual = document.querySelector(".hero-visual"); if (visual) visual.style.transform = `scale(1.04) translateY(${sy * .08}px)`; });
+const secs = document.querySelectorAll("section[id]");
+const links = document.querySelectorAll(".nav-links a");
+window.addEventListener("scroll", () => { let current = ""; secs.forEach(section => { if (window.scrollY >= section.offsetTop - 220) current = section.id; }); links.forEach(link => { const active = link.getAttribute("href") === "#" + current; link.style.opacity = active ? "1" : ".55"; link.style.color = active ? "var(--red)" : ""; }); });
+</script>
+</body>
+</html>
